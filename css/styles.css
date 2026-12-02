@@ -1,0 +1,56 @@
+/* Reset box sizing and spacing across all elements */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Lock viewport and apply deep night sky radial gradient */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #0d172a 0%, #050811 70%, #020308 100%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Ensure canvas fills the viewport cleanly without scrollbars */
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top caption overlay with soft glow and delayed fade-in */
+.caption {
+  position: fixed;
+  top: 6%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: rgba(240, 246, 255, 0.9);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  letter-spacing: 0.16em;
+  font-weight: 300;
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeInCaption 2s ease forwards 1.2s;
+}
+
+@keyframes fadeInCaption {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .caption {
+    animation: none;
+    opacity: 1;
+  }
+}
