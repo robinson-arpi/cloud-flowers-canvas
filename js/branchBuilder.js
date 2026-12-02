@@ -72,7 +72,7 @@ export function createBranchStructure(startX, startY, length, angle, depth, maxD
         florets.push({
           x: floretX,
           y: floretY,
-          scale: 0.42 + Math.random() * 0.38,
+          scale: 0.32 + Math.random() * 0.28,
           phase: Math.random() * Math.PI * 2,
           delay: delay + 0.35 + Math.random() * 0.4
         });
@@ -150,19 +150,21 @@ export function buildSceneData(width, height) {
   }
 
   // Main bouquet stems fanned out from the bottom center
-  const baseHeight = Math.min(height * 0.42, 310);
+  const isMobile = width < 600;
+  const baseHeight = Math.min(height * (isMobile ? 0.28 : 0.31), width * 0.38, 225);
   const centerX = width / 2;
   const baseY = height + 10;
   const maxBranchDepth = 4;
 
+  const spreadFactor = isMobile ? 0.65 : 1;
   const stemConfigs = [
-    { dx: 0, lenScale: 1.05, angle: 0, delay: 0.0 },
-    { dx: -24, lenScale: 0.95, angle: -0.22, delay: 0.15 },
-    { dx: 24, lenScale: 0.95, angle: 0.22, delay: 0.2 },
-    { dx: -45, lenScale: 0.84, angle: -0.4, delay: 0.3 },
-    { dx: 45, lenScale: 0.84, angle: 0.4, delay: 0.35 },
-    { dx: -65, lenScale: 0.72, angle: -0.56, delay: 0.45 },
-    { dx: 65, lenScale: 0.72, angle: 0.56, delay: 0.5 }
+    { dx: 0, lenScale: 1.0, angle: 0, delay: 0.0 },
+    { dx: -20 * spreadFactor, lenScale: 0.92, angle: -0.2, delay: 0.15 },
+    { dx: 20 * spreadFactor, lenScale: 0.92, angle: 0.2, delay: 0.2 },
+    { dx: -38 * spreadFactor, lenScale: 0.82, angle: -0.36, delay: 0.3 },
+    { dx: 38 * spreadFactor, lenScale: 0.82, angle: 0.36, delay: 0.35 },
+    { dx: -54 * spreadFactor, lenScale: 0.7, angle: -0.5, delay: 0.45 },
+    { dx: 54 * spreadFactor, lenScale: 0.7, angle: 0.5, delay: 0.5 }
   ];
 
   for (const config of stemConfigs) {
